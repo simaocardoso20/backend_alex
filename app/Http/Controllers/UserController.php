@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Foundation\Auth\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
 {
@@ -124,32 +125,40 @@ class UserController extends Controller
         return redirect()->route('users.all')->with('message', 'Utilizador adicinado com sucesso!');
 
     }
+
   public function updateUser(Request $request){
-        dd($request->all());
+        // dd($request->all());
 
-        // $request->validate([
-        //     'name' => 'required'
-        // ]);
+        $request->validate([
+            'name' => 'required',
+            'photo' => 'image', // validação para o upload da imagem
+        ]);
 
-        // User::where('id', $request->id)
-        // ->update([
-        //     'name' => $request->name,
-        //     'nif'=> $request->nif,
-        //     'address'=> $request->address,
-        // ]);
+        $photoPath = null;
+        if ($request->hasFile('photo')) {
+            $photoPath = Storage::putFile('documents', $request->photo);
+        }
 
-        // return redirect()->route('users.all')->with('message', 'Utilizador actualizado com sucesso!');
+        User::where('id', $request->id)
+        ->update([
+            'photo' => $photoPath,
+            'name' => $request->name,
+            'nif'=> $request->nif,
+            'address'=> $request->address,
+        ]);
+
+        return redirect()->route('users.all')->with('message', 'Utilizador actualizado com sucesso!');
 
     }
 
     private function getUsers(){
 
          //simula ir à base de dados carregar todos os users
-        $users = [
+        $users = ([
             ['id' => 1, 'name'=> 'Rita', 'phone'=> '915555555'],
             ['id' => 2, 'name'=> 'Rui', 'phone'=> '915555555'],
             ['id' => 3, 'name'=> 'Patrícia', 'phone'=> '915555555'],
-        ];
+        ]);
         return $users;
     }
 
@@ -159,7 +168,7 @@ class UserController extends Controller
 
         if($search){
         $query  ->where('name', 'LIKE', "%{$search}%") //tem de ser "" para ser mais forte se não só lê o search sem ser o para trás e para a frente. Não é case sensitive ele identifica tanto as Maiusculas como minusculas
-        
+
                 ->orWhere('email', 'LIKE',"%{$search}%" )
                 ->orWhere('nif','LIKE', "%{$search}%");
         }

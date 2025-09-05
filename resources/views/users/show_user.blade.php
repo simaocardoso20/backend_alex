@@ -3,7 +3,7 @@
 @section('content')
     <h3>Editar User {{ $myUser->name }}</h3>
 
-    <form method="POST" action="{{route( 'users.update')}}">
+    <form method="POST" action="{{route( 'users.update')}}" enctype="multipart/form-data">
         @csrf
 
         @method('PUT')
@@ -36,7 +36,9 @@
         <label for="" class="form-label">Nif</label>
         <input type="text" @if ($myUser->nif != 'Ainda não tinhamos NIF') readonly @endif class="form-control" name="nif"  value="{{ $myUser->nif }}">
         </div>
-
+       <div class="mb-3">
+        <input type="file" name="photo" accept="image/*">
+         </div>
         <button type="submit" class="btn btn-primary">Atualizar</button>
     </form>
 

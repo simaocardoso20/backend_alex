@@ -39,6 +39,7 @@
     <thead>
         <tr>
         <th scope="col">#</th>
+        <th scope="col">Photo</th>
         <th scope="col">Nome</th>
         <th scope="col">Email</th>
         <th scope="col">NIF</th>
@@ -49,6 +50,7 @@
         @foreach ($usersFromDB as $user)
         <tr>
         <th scope="row">{{$user->id}}</th>
+        <td><img src="{{ $user->photo ? asset('storage/' . $user->photo) : asset('images/nophoto.png') }}" alt="User Photo" width="40" height="40"></td>
         <td>{{$user->name}}</td>
         <td>{{$user->email}}</td>
         <td>{{$user->nif}}</td>
