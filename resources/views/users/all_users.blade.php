@@ -1,4 +1,4 @@
-@extends('layouts.fe_master')
+php @extends('layouts.fe_master')
 
 @section('content')
 
