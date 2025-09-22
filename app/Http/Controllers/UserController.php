@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Foundation\Auth\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\ExportUsers;
+
 
 class UserController extends Controller
 {
@@ -124,6 +127,12 @@ class UserController extends Controller
 
         return redirect()->route('users.all')->with('message', 'Utilizador adicinado com sucesso!');
 
+    }
+      
+       public function exportUsers(){
+ 
+        return Excel::download(new ExportUsers, 'users.xlsx');
+ 
     }
 
   public function updateUser(Request $request){

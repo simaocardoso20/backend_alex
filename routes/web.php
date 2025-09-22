@@ -86,3 +86,7 @@ Route::get('/test-queries', [UserController::class, 'testSqlQueries']);
 Route::fallback(function(){
     return "<a href=".route('hello_route_name').">Estás perdido?</a>";
 });
+
+
+
+Route::get('/export-users', [UserController::class, 'exportUsers'])->name('users.export');
